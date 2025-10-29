@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@ng-bootstrap/ng-bootstrap": "^19.0.1",
+    "@popperjs/core": "^2.11.8",
+    "@zxing/ngx-scanner": "^20.0.0",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "sweetalert2": "^11.26.2"
+  }
+}

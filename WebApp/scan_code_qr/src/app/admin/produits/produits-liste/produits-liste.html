@@ -1,0 +1,81 @@
+<div class="main-breadcrumb d-flex align-items-center my-3 position-relative">
+    <h2 class="breadcrumb-title mb-0 flex-grow-1 fs-14">Liste des produits</h2>
+    <div class="flex-shrink-0">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item">
+                    <a href="javascript:void(0)">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    Liste des produits
+                </li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card card-h-100">
+        <div class="d-flex justify-content-end mb-2">
+            <button class="btn btn-outline-success d-flex align-items-center gap-2"
+                [routerLink]="'/admin/produits/add'">
+                <i class="bi-plus-circle"></i>
+                <span>Ajouter</span>
+            </button>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-hover text-nowrap">
+                <thead class="table-light border-0">
+                    <tr>
+                        <th class="text-truncate">CodeBarre</th>
+                        <th class="text-muted">Nom</th>
+                        <th class="text-muted">Prix</th>
+                        <th class="text-muted">Description</th>
+                        <th class="text-muted text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let p of produits(); let i = index">
+                        <td>
+                            <img [src]="getQrCodeUrl(p.qrCodePath)" alt="QR Code"
+     style="width: 90px; height: 90px; object-fit: contain;" />
+
+                        </td>
+                        <td>{{ p.nom }}</td>
+                        <td>{{ p.prix }}</td>
+                        <td>{{ p.description }}</td>
+                        <td class="text-center">
+                            <div class="dropdown" [class.show]="openIndex === i">
+                                <button type="button" (click)="toggleDropdown(i)" class="btn btn-soft border-0 p-1">
+                                    <i class="bi bi-three-dots-vertical fs-5"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-2 btn-outline-light text-white"
+                                    [class.show]="openIndex === i">
+                                    <li>
+                                        <button
+                                            class="dropdown-item d-flex align-items-center gap-2 text-danger rounded-5"
+                                            (click)="deleteProduit(p.id)">
+                                            <i class="bi bi-trash fs-5 text-danger"></i>
+                                            <span>Supprimer</span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item d-flex align-items-center gap-2 text-warning"
+                                            [routerLink]="['/admin/produits/edit', p.id]">
+                                            <i class="bi bi-pencil-square fs-5"></i>
+                                            <span>Mettre à jour</span>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="produits().length === 0">
+                        <td colspan="5" class="text-center">Aucun résultat trouvé</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

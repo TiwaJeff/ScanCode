@@ -1,0 +1,55 @@
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header text-dark text-center py-4 rounded-top">
+            <h2 class="mb-0 fw-bold"> Modifier le Produit</h2>
+            <p class="mb-0 small text-dark opacity-75">Mettez à jour les informations du produit</p>
+        </div>
+
+        <div class="card-body p-4 bg-light">
+            <form [formGroup]="prodForm" (ngSubmit)="onSubmit()" novalidate>
+
+                <!-- Code Barre -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Code-barre</label>
+                    <input type="text" formControlName="codeBarre" class="form-control rounded-3"
+                        placeholder="Ex: 89452211QR2025" />
+                </div>
+
+                <!-- Nom -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nom du produit</label>
+                    <input type="text" formControlName="nom" class="form-control rounded-3"
+                        [class.is-invalid]="isInvalid('nom')" placeholder="Ex: Jus de mangue" />
+                    <div class="invalid-feedback">
+                        Le nom du produit est requis.
+                    </div>
+                </div>
+
+                <!-- Prix -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Prix (FCFA)</label>
+                    <input type="number" formControlName="prix" class="form-control rounded-3"
+                        [class.is-invalid]="isInvalid('prix')" placeholder="Ex: 1200" />
+                    <div class="invalid-feedback">
+                        Un prix valide est requis.
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea formControlName="description" class="form-control rounded-3" rows="3"
+                        placeholder="Ex: Jus naturel fait à base de fruits frais."></textarea>
+                </div>
+
+                <!-- Bouton -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success px-5 py-2 rounded-3 shadow-sm">
+                        Enregistrer les modifications
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

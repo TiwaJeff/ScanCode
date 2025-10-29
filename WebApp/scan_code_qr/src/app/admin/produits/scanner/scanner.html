@@ -1,0 +1,34 @@
+<div class="scanner-container">
+
+    <h2 class="scanner-title">Scanner un produit</h2>
+
+    <!-- Scanner camera -->
+    <zxing-scanner [device]="currentDevice" 
+    [formats]="formats"
+    (camerasFound)="onCamerasFound($event)"
+    (scanSuccess)="onCodeResult($event)">
+    </zxing-scanner>
+
+    <!-- Sélecteur de caméra -->
+    <div class="camera-selector" [style.display]="hasDevices() ? 'block' : 'none'">
+        <label for="cameraSelect">Changer de caméra :</label>
+        <select id="cameraSelect" (change)="changeCamera($event)">
+            <option *ngFor="let cam of availableDevices" [value]="cam.deviceId">{{ cam.label }}</option>
+        </select>
+    </div>
+
+    <!-- Détails produit scanné -->
+    <div class="scan-result" [style.display]="showProductDetails() ? 'block' : 'none'">
+        <h4>Détails du produit :</h4>
+        <p><strong>Code :</strong> {{ scannedCode() }}</p>
+        <p><strong>Nom :</strong> {{ produit()?.nom }}</p>
+        <p><strong>Prix :</strong> {{ produit()?.prix }}</p>
+        <p><strong>Description :</strong> {{ produit()?.description }}</p>
+    </div>
+
+    <!-- Message produit non trouvé -->
+    <div class="scan-result" [style.display]="!showProductDetails() && scannedCode() ? 'block' : 'none'">
+        <p>Aucun produit trouvé pour ce code.</p>
+    </div>
+
+</div>

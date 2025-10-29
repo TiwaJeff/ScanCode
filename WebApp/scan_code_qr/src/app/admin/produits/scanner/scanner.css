@@ -1,0 +1,8 @@
+.scanner-small {
+  width: 300px;       /* largeur réduite */
+  height: 200px;      /* hauteur réduite */
+  border: 2px solid #ccc;
+  border-radius: 8px; 
+  object-fit: cover;  
+  margin: auto;      
+}

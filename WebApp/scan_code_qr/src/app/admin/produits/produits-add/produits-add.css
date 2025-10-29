@@ -1,0 +1,53 @@
+/* Animation d'entrée du titre */
+@keyframes fadeSlideZoom {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  70% {
+    opacity: 0.8;
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Animation du sous-texte */
+@keyframes fadeSlideText {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+}
+
+/* Styles du container */
+.product-header h2 {
+  color: #0d6efd; /* bleu primaire */
+  font-weight: bold;
+  font-size: 2rem;
+  animation: fadeSlideZoom 1s ease-out forwards;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+/* Hover interactif */
+.product-header h2:hover {
+  color: #198754; /* vert accentué */
+  transform: scale(1.05) translateY(-3px);
+  text-shadow: 0 0 10px rgba(25, 135, 84, 0.6);
+}
+
+/* Sous-texte */
+.product-header .sub-text {
+  font-size: 0.95rem;
+  color: #6c757d;
+  opacity: 0.9;
+  animation: fadeSlideText 1s ease-out 0.3s forwards; 
+  margin-top: 0.3rem;
+}
